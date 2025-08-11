@@ -54,6 +54,11 @@ li.right#system-dropdown
 					{title: "Direct<br>H.264", value: "media"},
 					{title: "Legacy<br>MJPEG", value: "mjpeg", checked: true},
 				]) #[a(target="_blank" href="https://docs.pikvm.org/webrtc") Video mode]:
+			tr.feature-disabled#stream-channel
+				+menu_radio_td2("stream-channel-radio", [
+					{title: "Cam 0", value: "kvmd-cam0"},
+					{title: "Cam 1", value: "kvmd-cam1"},
+				]) Video Channel:
 			tr.feature-disabled#stream-orient
 				+menu_radio_td2("stream-orient-radio", [
 					{title: "Default", value: "0", checked: true},

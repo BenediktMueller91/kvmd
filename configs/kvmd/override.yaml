@@ -37,3 +37,23 @@
 #    auth:
 #        vncauth:
 #            enabled: true # Enable auth via /etc/kvmd/vncpasswd
+
+
+# PiCARD Config for WaveShare Base Board A/B
+kvmd:
+    atx:
+        click_delay: 1
+    gpio:
+        scheme:
+            usb_mode:
+                pin: 4
+                mode: output
+                initial: true
+                inverted: true
+                pulse:
+                    delay: 0
+        view:
+            header:
+                title: USB Control
+            table:
+                - ["#Camera USB Connection", "usb_mode"]

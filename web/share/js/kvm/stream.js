@@ -71,6 +71,8 @@ export function Streamer() {
 
 		tools.radio.setOnClick("stream-mode-radio", __clickModeRadio, false);
 
+		tools.radio.setOnClick("stream-channel-radio", __clickChannelRadio, false);
+
 		// Not getInt() because of radio is a string container.
 		// Also don't reset Streamer at class init.
 		tools.radio.clickValue("stream-orient-radio", tools.storage.get("stream.orient", 0));
@@ -238,6 +240,7 @@ export function Streamer() {
 			tools.feature.setEnabled($("stream-h264-bitrate"), f.h264);
 			tools.feature.setEnabled($("stream-h264-gop"), f.h264);
 			tools.feature.setEnabled($("stream-mode"), f.h264);
+			tools.feature.setEnabled($("stream-channel"), f.h264);
 			if (!f.h264) {
 				tools.feature.setEnabled($("stream-audio"), false);
 				tools.feature.setEnabled($("stream-mic"), false);
@@ -251,6 +254,10 @@ export function Streamer() {
 				mode = "mjpeg";
 			}
 			tools.radio.clickValue("stream-mode-radio", mode);
+
+			let channel = tools.storage.get("stream.channel", "kvmd-cam0");
+			tools.radio.clickValue("stream-channel-radio", channel);
+
 		}
 
 		if (state.streamer) {
@@ -356,6 +363,14 @@ export function Streamer() {
 			tools.hidden.setVisible($("stream-image"), (mode === "mjpeg"));
 			tools.hidden.setVisible($("stream-video"), (mode === "janus"));
 			__resetStream(mode);
+		}
+	};
+
+	var __clickChannelRadio = function() {
+		let channel = tools.radio.getValue("stream-channel-radio");
+		if (channel != tools.storage.get("stream.channel", "kvmd-cam0")) {
+			tools.storage.set("stream.channel", channel);
+			__sendParam("video_device_name", channel);
 		}
 	};
 

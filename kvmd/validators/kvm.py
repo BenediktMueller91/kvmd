@@ -88,3 +88,7 @@ def valid_stream_h264_bitrate(arg: Any) -> int:
 
 def valid_stream_h264_gop(arg: Any) -> int:
     return int(valid_number(arg, min=0, max=60, name="stream H264 GOP"))
+
+
+def valid_video_device_name(arg: Any) -> str:
+    return check_string_in_list(arg, "Video Device Path", ["kvmd-cam0", "kvmd-cam1"])

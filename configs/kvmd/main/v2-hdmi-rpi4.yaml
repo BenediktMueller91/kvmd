@@ -23,7 +23,7 @@ kvmd:
             default: 5000
         cmd:
             - "/usr/bin/ustreamer"
-            - "--device=/dev/kvmd-video"
+            - "--device=/dev/{video_device_name}"
             - "--persistent"
             - "--dv-timings"
             - "--format=uyvy"

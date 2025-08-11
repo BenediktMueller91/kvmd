@@ -160,6 +160,10 @@ class Runner:  # pylint: disable=too-many-instance-attributes
 
     def __make_cmd(self, cmd: list[str]) -> list[str]:
         params = self.__get_params()
+        logger = get_logger(0)
+        logger.warning(f"__make_cmd cmd   : {cmd}")
+        logger.warning(f"__make_cmd params: {params}")
+        logger.warning(f"__make_cmd result: {[part.format(**params) for part in cmd]}")
         return [part.format(**params) for part in cmd]
 
     async def __run_hook(self, name: str, cmd: list[str]) -> None:

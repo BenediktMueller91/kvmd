@@ -32,6 +32,9 @@ class Params:
     __RESOLUTION = "resolution"
     __AVAILABLE_RESOLUTIONS = "available_resolutions"
 
+    __VIDEO_DEVICE_PATH = "video_device_name"
+    __AVAILABLE_VIDEO_DEVICE_PATHS = "available_video_device_names"
+
     __H264 = "h264"
     __H264_BITRATE = "h264_bitrate"
     __H264_GOP = "h264_gop"
@@ -42,6 +45,9 @@ class Params:
 
         resolution: str,
         available_resolutions: list[str],
+
+        video_device_name: str,
+        available_video_device_names: list[str],
 
         desired_fps: int,
         desired_fps_min: int,
@@ -62,6 +68,9 @@ class Params:
 
         self.__params: dict = {self.__DESIRED_FPS: min(max(desired_fps, desired_fps_min), desired_fps_max)}
         self.__limits: dict = {self.__DESIRED_FPS: {"min": desired_fps_min, "max": desired_fps_max}}
+
+        self.__params[self.__VIDEO_DEVICE_PATH] = video_device_name
+        self.__limits[self.__AVAILABLE_VIDEO_DEVICE_PATHS] = available_video_device_names
 
         if self.__has_quality:
             self.__params[self.__QUALITY] = quality
@@ -101,6 +110,10 @@ class Params:
         if self.__RESOLUTION in params and self.__has_resolution:
             if params[self.__RESOLUTION] in self.__limits[self.__AVAILABLE_RESOLUTIONS]:
                 new[self.__RESOLUTION] = params[self.__RESOLUTION]
+
+        if self.__VIDEO_DEVICE_PATH in params:
+            if params[self.__VIDEO_DEVICE_PATH] in self.__limits[self.__AVAILABLE_VIDEO_DEVICE_PATHS]:
+                new[self.__VIDEO_DEVICE_PATH] = params[self.__VIDEO_DEVICE_PATH]
 
         for (key, enabled) in [
             (self.__DESIRED_FPS, True),

@@ -58,6 +58,7 @@ from ...validators.kvm import valid_stream_fps
 from ...validators.kvm import valid_stream_resolution
 from ...validators.kvm import valid_stream_h264_bitrate
 from ...validators.kvm import valid_stream_h264_gop
+from ...validators.kvm import valid_video_device_name
 
 from .auth import AuthManager
 from .info import InfoManager
@@ -98,6 +99,9 @@ class StreamerH264NotSupported(OperationError):
     def __init__(self) -> None:
         super().__init__("This streamer does not support H264")
 
+class StreamerChannelUnknown(OperationError):
+    def __init__(self) -> None:
+        super().__init__("This channel is unknown")
 
 # =====
 @dataclasses.dataclass
@@ -212,9 +216,11 @@ class KvmdServer(HttpServer):  # pylint: disable=too-many-arguments,too-many-ins
             ("resolution",   valid_stream_resolution,   StreamerResolutionNotSupported),
             ("h264_bitrate", valid_stream_h264_bitrate, StreamerH264NotSupported),
             ("h264_gop",     valid_stream_h264_gop,     StreamerH264NotSupported),
+            ("video_device_name", valid_video_device_name, None),
         ]:
             value = req.query.get(name)
             if value:
+                logger = get_logger(0)
                 if name not in current_params:
                     assert exc_cls is not None, name
                     raise exc_cls()

@@ -477,6 +477,9 @@ def _get_config_scheme() -> dict:
 
                 "process_name_prefix": Option("kvmd/streamer"),
 
+                "video_device_name":  Option("kvmd-cam0"),
+                "available_video_device_names": Option(["kvmd-cam0","kvmd-cam1"]),
+
                 "pre_start_cmd":        Option(["/bin/true", "pre-start"], type=valid_command),
                 "pre_start_cmd_remove": Option([], type=valid_options),
                 "pre_start_cmd_append": Option([], type=valid_options),
